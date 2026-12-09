@@ -1,39 +1,122 @@
-{
-  "version": 2.0,
-  "questions": [
-    {
-      "question": "This is a Sample Question 1?",
-      "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
-      },
-      "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
-      },
-      "correctAnswer": "a",
-      "difficulty": "beginner"
-    },
-    {
-      "question": "This is a Sample Question 2?",
-      "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
-      },
-      "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
-      },
-      "correctAnswer": "c",
-      "difficulty": "beginner"
-    }
-  ]
-}
+[
+  {
+    "question_number": "Q1",
+    "question": "The growth mechanism in Diffusion-Limited Aggregation is primarily based on:",
+    "options": [
+      "Deterministic particle motion",
+      "Random particle movement and aggregation",
+      "Uniform expansion",
+      "Periodic oscillation"
+    ],
+    "answer": "Random particle movement and aggregation",
+    "explanation": "In Diffusion-Limited Aggregation (DLA), particles undergo stochastic random walks (Brownian motion) and stick irreversibly upon contacting the growing cluster."
+  },
+  {
+    "question_number": "Q2",
+    "question": "The DLA cluster develops a branching pattern because:",
+    "options": [
+      "Particles are arranged in a fixed order",
+      "Particle movement and attachment are stochastic",
+      "The grid forces a circular shape",
+      "All particles move in the same direction"
+    ],
+    "answer": "Particle movement and attachment are stochastic",
+    "explanation": "Stochastic random walks cause incoming particles to hit protruding outer tips more frequently than sheltered interior regions (screening effect), leading to dendritic branching."
+  },
+  {
+    "question_number": "Q3",
+    "question": "In the box-counting method, increasing grid resolution generally means:",
+    "options": [
+      "Using larger boxes",
+      "Using smaller boxes",
+      "Removing occupied particles",
+      "Changing the cluster into a regular shape"
+    ],
+    "answer": "Using smaller boxes",
+    "explanation": "Higher grid resolution divides the domain into a finer mesh, which corresponds to using smaller box sizes (s) to capture finer structural details."
+  },
+  {
+    "question_number": "Q4",
+    "question": "The fractal dimension of a structure provides information about:",
+    "options": [
+      "Its colour",
+      "Its geometric complexity and space-filling behaviour",
+      "Its simulation duration only",
+      "The number of grid boundaries"
+    ],
+    "answer": "Its geometric complexity and space-filling behaviour",
+    "explanation": "Fractal dimension quantifies how intricately a pattern fills space across different scales of magnification."
+  },
+  {
+    "question_number": "Q5",
+    "question": "Why are multiple box sizes used in box-counting analysis?",
+    "options": [
+      "To change particle movement",
+      "To examine the structure at different spatial scales",
+      "To remove the seed particle",
+      "To make the aggregate circular"
+    ],
+    "answer": "To examine the structure at different spatial scales",
+    "explanation": "Evaluating occupied boxes N(s) across multiple box sizes s reveals how the structure scales with resolution, allowing the fractal dimension to be calculated from the log-log slope."
+  },
+  {
+    "question_number": "Q6",
+    "question": "A DLA aggregate is generally considered:",
+    "options": [
+      "A perfectly regular geometric object",
+      "A random branching structure",
+      "A uniform solid square",
+      "A periodic lattice"
+    ],
+    "answer": "A random branching structure",
+    "explanation": "DLA produces self-similar, irregular, tree-like (dendritic) branching structures rather than uniform Euclidean shapes."
+  },
+  {
+    "question_number": "Q7",
+    "question": "The estimated fractal dimension of a finite simulated cluster may vary because of:",
+    "options": [
+      "Random growth and finite-size effects",
+      "Particle colour",
+      "Screen brightness",
+      "Font size"
+    ],
+    "answer": "Random growth and finite-size effects",
+    "explanation": "Because each simulation run uses stochastic walks and is limited by a finite number of particles and grid size, slight statistical and boundary variations occur in the estimated dimension."
+  },
+  {
+    "question_number": "Q8",
+    "question": "Which parameter can influence the appearance of the simulated aggregate?",
+    "options": [
+      "Number of particles",
+      "Random movement",
+      "Growth conditions",
+      "All of the above"
+    ],
+    "answer": "All of the above",
+    "explanation": "The total particle count, stochastic trajectory path, and boundary/sticking conditions all directly affect the size, density, and branching morphology of the DLA cluster."
+  },
+  {
+    "question_number": "Q9",
+    "question": "What is the main purpose of computing fractal dimension in this experiment?",
+    "options": [
+      "To measure screen resolution",
+      "To quantify the geometric complexity of the aggregate",
+      "To calculate particle colour",
+      "To determine display speed"
+    ],
+    "answer": "To quantify the geometric complexity of the aggregate",
+    "explanation": "Computing the fractal dimension provides a single quantitative metric describing the irregularity and space-filling efficiency of the generated DLA cluster."
+  },
+  {
+    "question_number": "Q10",
+    "question": "Which statement correctly describes the DLA model?",
+    "options": [
+      "Complex structures can emerge from simple local rules",
+      "All particles must follow the same path",
+      "Aggregates always form perfect circles",
+      "Randomness has no effect on growth"
+    ],
+    "answer": "Complex structures can emerge from simple local rules",
+    "explanation": "DLA demonstrates emergence: simple local rules (random walk + stick on contact) generate intricate, large-scale fractal patterns."
+  }
+]
