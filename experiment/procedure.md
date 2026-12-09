@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # PROCEDURE
 
 ## 1. Opening the Experiment
