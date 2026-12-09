@@ -20,7 +20,7 @@ This experiment simulates Diffusion-Limited Aggregation (DLA) to study fractal g
 
 SrNo | Name | Faculty or Student | Department| Institute | Email id
 :--|:--|:--|:--|:--|:--|
-1 | . | . | . | . | .
+1 | <a href="experiment/simulation/index.html">GO TO SITE </a> | . | . | . | .
 2 | . | . | . | . | .
 <hr>
 <a href="experiment/simulation/index.html">GO TO SITE </a>
