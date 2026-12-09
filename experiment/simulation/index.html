@@ -1,66 +1,743 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="./css/main.css">
+  <title>Virtual Labs | Fractal Dimension Computation of Physical Growth Models</title>
+
+  <link rel="stylesheet" href="css/main.css">
 </head>
+
 <body>
-	 <main class="vl">
-    <header class="head">
-      <div class="header1">COMPUTATIONAL PHYSICS • INTERACTIVE MODEL</div>
-      <h1>Fractal Dimension Computation</h1>
-      <p>Physical Growth Models — Diffusion-Limited Aggregation (DLA)</p>
-    </header>
 
-    <section class="panel controls">
-      <div class="field">
-        <label for="particleCount">Particles to add</label>
-        <input id="particleCount" type="number" min="100" max="5000" step="100" value="1000" />
-      </div>
-      <div class="field">
-        <label for="walkLimit">Walk limit</label>
-        <input id="walkLimit" type="number" min="100" max="3000" step="100" value="900" />
-      </div>
-      <div class="actionbtn">
-        <button id="startBtn">Start simulation</button>
-        <button id="pauseBtn" class="secondary">Pause</button>
-        <button id="resetBtn" class="outline">Reset</button>
-      </div>
-    </section>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+    ☰
+  </button>
 
-    <section class="layout">
-      <div class="panel visualization">
-        <div class="section-heading">
-          <div><h2>DLA growth pattern</h2><p>Particles perform random walks and stick to the cluster.</p></div>
-          <span id="status" class="status">Ready</span>
+  <a href="#aim" class="brand" data-go="aim">
+    <span class="brand-mark">⚗</span>
+    <span class="brand-name">
+      Virtual <b>Labs</b>
+      <small>An MoE Govt of India Initiative</small>
+    </span>
+  </a>
+
+  <div class="top-actions">
+    <span class="stars">★★★★☆</span>
+    <button class="pill" type="button">Rate Me</button>
+    <button class="pill" type="button">Report a Bug</button>
+  </div>
+</header>
+
+<div class="orange-rule"></div>
+
+<div class="breadcrumb">
+  Computational Physics 
+  <span>›</span>
+  Fractal Geometry and Physical Growth Models
+  <span>›</span>
+  Fractal Dimension Analysis of Diffusion-Limited Aggregation (DLA)
+</div>
+
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <h3>Experiment Menu</h3>
+
+    <nav>
+      <a href="#aim" data-page="aim" class="nav-link active">Aim</a>
+      <a href="#theory" data-page="theory" class="nav-link">Theory</a>
+      <a href="#pretest" data-page="pretest" class="nav-link">Pretest</a>
+      <a href="#procedure" data-page="procedure" class="nav-link">Procedure</a>
+      <a href="#simulation" data-page="simulation" class="nav-link">Simulation</a>
+      <a href="#posttest" data-page="posttest" class="nav-link">Posttest</a>
+      <a href="#references" data-page="references" class="nav-link">References</a>
+      <a href="#contributors" data-page="contributors" class="nav-link">Contributors</a>
+      <a href="#feedback" data-page="feedback" class="nav-link">Feedback</a>
+    </nav>
+  </aside>
+
+  <main class="content">
+
+    <!-- AIM -->
+    <section class="page-panel active-page" id="aim">
+      <h1>Fractal Dimension Computation of Physical Growth Models</h1>
+      <p class="subtitle">
+        Fractal Dimension Analysis of Diffusion-Limited Aggregation (DLA) — Computational Physics / Complex Systems
+      </p>
+
+      <div class="page-body">
+        <div class="panel welcome-card doc-block">
+          <span class="section-tag">Virtual Experiment</span>
+          <h2>Aim of the Experiment</h2>
+
+          <p>
+            The primary aim of this experiment is to investigate the formation and structural characteristics
+            of fractal patterns arising from physical growth processes using Diffusion-Limited Aggregation (DLA).
+          </p>
+
+          <p>
+            The experiment focuses on developing an interactive computational model to simulate stochastic
+            particle aggregation, visualize the evolution of fractal structures, and estimate their fractal
+            dimension using the box-counting method.
+          </p>
+
+          <h3>Objectives</h3>
+          <ul>
+            <li>To understand the fundamental principles of Diffusion-Limited Aggregation and fractal growth phenomena.</li>
+            <li>To develop a computational simulation of random particle motion and aggregation.</li>
+            <li>To visualize the emergence of complex, branching structures through stochastic growth processes.</li>
+            <li>To investigate the relationship between cluster morphology, spatial distribution, and fractal characteristics.</li>
+            <li>To estimate the fractal dimension of generated aggregates using the box-counting technique.</li>
+            <li>To analyze the influence of particle growth and simulation parameters on the resulting fractal structure.</li>
+            <li>To provide an interactive virtual laboratory environment for exploring physical growth models and computational fractal analysis.</li>
+          </ul>
+
+          <button class="primary jump" type="button" data-go="simulation">
+            Explore Simulation →
+          </button>
         </div>
-        <canvas id="dlaCanvas" width="600" height="600" aria-label="DLA simulation canvas"></canvas>
-        <div class="legend"><span class="dot seed"></span> Seed <span class="dot particle"></span> Aggregated particles</div>
       </div>
-
-      <aside class="panel metrics">
-        <h2>Live metrics</h2>
-        <div class="metric"><span>Particles in cluster</span><strong id="clusterCount">1</strong></div>
-        <div class="metric"><span>Attempted walkers</span><strong id="walkerCount">0</strong></div>
-        <div class="metric"><span>Estimated fractal dimension</span><strong id="dimension">—</strong></div>
-        <p class="note">The dimension is estimated with a box-counting method. It becomes more meaningful as the cluster grows; small clusters can produce unstable estimates.</p>
-        <button id="dimensionBtn" class="secondary full">Recalculate dimension</button>
-      </aside>
     </section>
 
-    <section class="panel explanation">
-      <h2>How it works</h2>
-      <div class="steps">
-        <article><span>01</span><h3>Release</h3><p>A particle starts at a random point near the edge of the growth region.</p></article>
-        <article><span>02</span><h3>Random walk</h3><p>It moves one grid cell at a time in a randomly chosen direction.</p></article>
-        <article><span>03</span><h3>Stick</h3><p>If it touches the existing cluster, it joins the aggregate.</p></article>
-        <article><span>04</span><h3>Estimate</h3><p>Box counting estimates dimension from how occupied boxes scale with box size.</p></article>
+    <!-- THEORY -->
+    <section class="page-panel" id="theory">
+      <h1>Theory</h1>
+      <p class="subtitle">Fractal geometry, Diffusion-Limited Aggregation, random walks, and box-counting analysis</p>
+
+      <div class="page-body panel doc-block">
+        <h2>1. Introduction</h2>
+        <p>
+          Fractal geometry is a branch of mathematics that deals with complex structures and patterns that often
+          exhibit similar characteristics at different scales. Unlike simple geometric shapes such as circles,
+          squares, and triangles, fractal structures may have irregular boundaries and intricate patterns. These
+          structures are commonly observed in nature, including trees, clouds, coastlines, snowflakes, river
+          networks, and mineral formations.
+        </p>
+        <p>
+          Many natural growth processes produce patterns that cannot be easily described using conventional geometry.
+          Fractal geometry provides a useful approach for understanding and measuring the complexity of such
+          structures. One important physical growth model that produces fractal patterns is Diffusion-Limited
+          Aggregation (DLA).
+        </p>
+        <p>
+          The experiment <strong>Fractal Dimension Computation of Physical Growth Models</strong> focuses on studying
+          the formation of fractal structures through the DLA model and estimating their fractal dimension using the
+          box-counting method.
+        </p>
+
+        <h2>2. Diffusion-Limited Aggregation (DLA)</h2>
+        <p>
+          Diffusion-Limited Aggregation is a stochastic growth model introduced to explain the formation of
+          branching and irregular structures. In this model, particles move randomly through a medium and gradually
+          attach themselves to an existing cluster.
+        </p>
+        <p>
+          The process begins with a small initial particle, generally placed at the centre of the simulation domain.
+          Additional particles are released at different positions and perform random motion. When a moving
+          particle reaches a neighbouring position near an already occupied particle, it becomes attached to the
+          cluster.
+        </p>
+        <p>
+          As more particles join the aggregate, the structure grows and develops branches. The final pattern is
+          generally irregular and may exhibit fractal-like characteristics.
+        </p>
+        <p>
+          DLA is useful for studying several physical phenomena, including crystal growth, electrodeposition,
+          mineral deposition, and other processes in which particles accumulate through random movement.
+        </p>
+
+        <h2>3. Random Walk Mechanism</h2>
+        <p>
+          The movement of particles in the DLA model is based on a random walk. A random walk is a mathematical
+          process in which an object moves from one position to another through a sequence of randomly selected
+          steps.
+        </p>
+        <p>In a two-dimensional lattice simulation, a particle can move in four possible directions:</p>
+        <ul>
+          <li>Up</li>
+          <li>Down</li>
+          <li>Left</li>
+          <li>Right</li>
+        </ul>
+        <p>
+          Each movement is selected randomly. The particle continues moving until it reaches the cluster, becomes
+          attached, or satisfies a stopping condition defined by the simulation.
+        </p>
+        <p>
+          The random nature of particle movement makes the growth process unpredictable. Even when the simulation
+          begins with the same initial conditions, different random sequences may produce different aggregate
+          structures.
+        </p>
+
+        <h2>4. Formation of DLA Clusters</h2>
+        <p>
+          The formation of a DLA cluster involves the repeated movement and attachment of particles. Initially,
+          the aggregate contains only a seed particle. New particles are introduced into the simulation and allowed
+          to move randomly.
+        </p>
+        <p>
+          When a moving particle comes sufficiently close to an existing cluster, it sticks to the aggregate. The
+          newly attached particle becomes part of the structure and may provide additional locations for subsequent
+          particles to attach.
+        </p>
+        <p>
+          As the process continues, the aggregate develops a complex branching structure. Some branches grow outward
+          more rapidly than others because particles are more likely to reach exposed regions of the cluster. This
+          produces characteristic patterns with open spaces, irregular boundaries, and multiple branches.
+        </p>
+        <p>
+          The resulting structure is a useful example of how simple local rules and random motion can generate
+          complex global patterns.
+        </p>
+
+        <h2>5. Fractal Dimension</h2>
+        <p>
+          Fractal dimension is a measure used to describe the geometric complexity of a structure. It provides
+          information about how a pattern occupies space as the observation scale changes.
+        </p>
+        <p>
+          For ordinary geometric objects, dimensions are usually integers. A line has dimension one, while a filled
+          plane has dimension two. Fractal structures, however, may possess non-integer dimensions.
+        </p>
+        <p>
+          The fractal dimension helps distinguish between structures that are relatively compact and structures that
+          are highly branched or sparse. In a DLA cluster, the particles do not generally fill the entire
+          simulation area. Instead, they form an irregular network of branches and gaps.
+        </p>
+        <p>
+          The fractal dimension provides a numerical estimate of how densely the aggregate occupies the available
+          space. It is therefore an important parameter for characterizing the morphology of DLA growth.
+        </p>
+
+        <h2>6. Box-Counting Method</h2>
+        <p>
+          The box-counting method is a widely used technique for estimating the fractal dimension of irregular
+          patterns. It is particularly suitable for computer-generated structures because it can be applied directly
+          to a binary image or lattice representation of the aggregate.
+        </p>
+        <p>
+          In this method, the DLA cluster is covered with a grid of square boxes of a selected size. The number of
+          boxes that contain at least one part of the cluster is counted. Empty boxes are not included in the count.
+        </p>
+        <p>
+          The procedure is repeated using different box sizes. Smaller boxes provide a more detailed description of
+          the structure, while larger boxes describe its overall spatial distribution.
+        </p>
+        <p>
+          By examining how the number of occupied boxes changes with box size, an approximate fractal dimension can
+          be obtained.
+        </p>
+
+        <div class="formula">
+          D_f = log N(ε) / log(1/ε)
+        </div>
+
+        <p>
+          Here, <strong>D_f</strong> represents the estimated fractal dimension, <strong>N(ε)</strong> is the
+          number of occupied boxes at scale <strong>ε</strong>, and <strong>ε</strong> represents the box size
+          relative to the observation domain.
+        </p>
+        <p>
+          The box-counting approach allows the complexity of the aggregate to be expressed numerically rather than
+          relying only on visual observation.
+        </p>
+
+        <h2>7. Computational Simulation</h2>
+        <p>
+          The experiment uses a computer-based simulation to generate and analyze DLA structures. The simulation
+          represents the physical space as a two-dimensional grid containing occupied and unoccupied cells.
+        </p>
+        <p>
+          A seed particle is placed in the domain, and new particles are introduced successively. Each particle
+          performs a random walk until it reaches an aggregation condition. Once attached, the particle becomes a
+          permanent part of the cluster.
+        </p>
+        <p>
+          The simulation continues until the desired number of particles has been added or another stopping
+          condition is reached. The user can observe the development of the aggregate and study how its structure
+          changes as growth progresses.
+        </p>
+        <p>
+          After the cluster has been generated, the box-counting method is applied. The simulation examines the
+          aggregate using different box sizes, counts the boxes that contain particles, and calculates an
+          approximate fractal dimension.
+        </p>
+        <p>
+          This computational approach makes it possible to investigate complex growth patterns without requiring a
+          physical laboratory setup.
+        </p>
+
+        <h2>8. Interpretation of Results</h2>
+        <p>
+          The estimated fractal dimension provides a quantitative description of the spatial distribution of
+          particles in the DLA aggregate.
+        </p>
+        <p>
+          A comparatively low dimension indicates that the structure occupies space in a sparse or strongly
+          branched manner. A larger value indicates that the aggregate occupies a greater fraction of the available
+          area at the examined scales.
+        </p>
+        <p>
+          The calculated value should be interpreted as an estimate because the simulation uses a finite grid and a
+          limited number of particles. The result may also depend on the size of the aggregate, the selected box
+          sizes, and the random sequence used during growth.
+        </p>
+        <p>
+          The primary purpose of the calculation is to demonstrate how fractal geometry can be used to characterize
+          irregular structures generated by physical growth models.
+        </p>
+
+        <h2>9. Applications</h2>
+        <p>
+          Diffusion-Limited Aggregation and fractal dimension analysis are useful in several scientific and
+          engineering fields.
+        </p>
+        <p>
+          They can be applied to the study of crystal growth, electrodeposition, porous materials, mineral
+          formation, and branching patterns. Fractal analysis is also used in image processing, material
+          characterization, and the study of complex structures found in nature.
+        </p>
+        <p>
+          The DLA model provides a simplified computational framework for understanding how random motion and local
+          aggregation rules can produce large-scale complex patterns.
+        </p>
+
+        <h2>10. Conclusion</h2>
+        <p>
+          Diffusion-Limited Aggregation demonstrates how simple random movement and particle attachment can generate
+          complex branching structures. These structures exhibit characteristics that can be studied using fractal
+          geometry.
+        </p>
+        <p>
+          The box-counting method provides a practical way to estimate the fractal dimension of a generated
+          aggregate by examining the number of occupied boxes at different scales.
+        </p>
+        <p>
+          This experiment combines computational simulation, stochastic growth, and fractal analysis to develop an
+          understanding of physical growth models and the quantitative measurement of their geometric complexity.
+        </p>
       </div>
-      <p class="formula">D ≈ slope of log N(ε) / log(1/ε)</p>
     </section>
-    <footer>Educational simulation • DLA was introduced as a model for branched growth in physical systems.</footer>
+
+    <!-- PRETEST -->
+    <section class="page-panel" id="pretest">
+      <h1>Pretest</h1>
+      <p class="subtitle">Evaluate prerequisite knowledge of fractals, random walks, particle aggregation, and basic geometry</p>
+
+      <div class="quiz panel" id="pretestContainer"></div>
+    </section>
+
+    <!-- PROCEDURE -->
+    <section class="page-panel" id="procedure">
+      <h1>Procedure</h1>
+      <p class="subtitle">Step-by-step instructions to perform the virtual experiment</p>
+
+      <div class="panel page-body doc-block">
+        <h2>1. Opening the Experiment</h2>
+        <ol class="procedure-list">
+          <li>Open the DLA Fractal Dimension Computation virtual laboratory experiment.</li>
+          <li>Read the experiment description, objectives, and theoretical background.</li>
+          <li>Navigate to the simulation section.</li>
+          <li>Observe the available simulation controls and the initial display.</li>
+        </ol>
+
+        <h2>2. Initializing the Simulation</h2>
+        <ol class="procedure-list">
+          <li>Start the simulation by initializing the growth environment.</li>
+          <li>Observe the initial seed particle placed in the simulation domain.</li>
+          <li>The seed particle acts as the starting point for the formation of the aggregate.</li>
+          <li>Set the required simulation parameters, such as particle count or movement limit, if available.</li>
+        </ol>
+
+        <h2>3. Generating the DLA Cluster</h2>
+        <ol class="procedure-list">
+          <li>Start the particle growth process.</li>
+          <li>A new particle is introduced into the simulation environment.</li>
+          <li>The particle moves randomly in the available space.</li>
+          <li>When the particle reaches the aggregation condition near an existing cluster, it becomes attached.</li>
+          <li>The attached particle becomes a permanent part of the aggregate.</li>
+          <li>Repeat the process for additional particles.</li>
+          <li>Observe how the cluster develops into an irregular, branching structure.</li>
+          <li>Continue the simulation until the desired growth level or stopping condition is reached.</li>
+        </ol>
+
+        <h2>4. Observing the Growth Pattern</h2>
+        <ol class="procedure-list">
+          <li>Examine the generated DLA structure.</li>
+          <li>Observe the branching pattern and distribution of particles.</li>
+          <li>Identify regions where the aggregate grows densely and regions containing open spaces.</li>
+          <li>Observe how the structure changes as more particles are added.</li>
+          <li>Note that the growth pattern is irregular because particle movement is random.</li>
+        </ol>
+
+        <h2>5. Applying the Box-Counting Method</h2>
+        <ol class="procedure-list">
+          <li>Select the generated DLA aggregate for fractal analysis.</li>
+          <li>Cover the aggregate with a grid of square boxes of a selected size.</li>
+          <li>Count the boxes containing at least one particle.</li>
+          <li>Ignore boxes that do not contain any part of the aggregate.</li>
+          <li>Repeat the counting process using different box sizes.</li>
+          <li>Record the box size and corresponding number of occupied boxes.</li>
+          <li>Use the collected measurements to estimate the fractal dimension through the box-counting approach.</li>
+        </ol>
+
+        <h2>6. Recording the Results</h2>
+        <ol class="procedure-list">
+          <li>Record the total number of particles in the generated cluster.</li>
+          <li>Note the observed branching and spatial distribution.</li>
+          <li>Record the occupied-box counts for the selected box sizes.</li>
+          <li>Note the estimated fractal dimension displayed or calculated by the simulation.</li>
+          <li>Compare the visual structure with its numerical fractal characterization.</li>
+        </ol>
+
+        <h2>7. Repeating the Experiment</h2>
+        <ol class="procedure-list">
+          <li>Reset the simulation if required.</li>
+          <li>Generate another aggregate using the same or different simulation settings.</li>
+          <li>Observe the differences in the resulting structures.</li>
+          <li>Compare the branching patterns and estimated fractal dimensions.</li>
+          <li>Identify how random particle motion influences the growth pattern.</li>
+        </ol>
+
+        <h2>8. Final Observation</h2>
+        <p>
+          The DLA simulation demonstrates that random particle motion and local attachment rules can produce
+          complex branching structures. The box-counting method provides a numerical approach for estimating the
+          fractal dimension and describing the spatial complexity of the generated aggregate.
+        </p>
+
+        <h2>Precautions</h2>
+        <ul>
+          <li>Ensure that the simulation is initialized before starting particle growth.</li>
+          <li>Use valid simulation parameters.</li>
+          <li>Allow particles to follow the defined random-walk and aggregation rules.</li>
+          <li>Use consistent box-counting procedures when comparing different aggregates.</li>
+          <li>Interpret the estimated fractal dimension as an approximation for a finite computational structure.</li>
+        </ul>
+
+        <button class="primary jump" type="button" data-go="simulation">
+          Start Experiment →
+        </button>
+      </div>
+    </section>
+
+    <!-- SIMULATION -->
+    <section class="page-panel" id="simulation">
+
+      <h1>DLA Growth Simulation</h1>
+      <p class="subtitle">
+        Visualize random particle movement and fractal formation.
+      </p>
+
+      <section class="panel controls">
+
+        <div class="field">
+          <label for="particleCount">Particles to Add</label>
+          <input type="number" id="particleCount"
+                 min="100" max="5000" step="100" value="1000">
+        </div>
+
+        <div class="field">
+          <label for="walkLimit">Walk Limit</label>
+          <input type="number" id="walkLimit"
+                 min="100" max="3000" step="100" value="900">
+        </div>
+
+        <div class="actionbtn">
+          <button id="startBtn" type="button">Start Simulation</button>
+          <button id="pauseBtn" type="button" class="secondary">Pause</button>
+          <button id="resetBtn" type="button" class="outline">Reset</button>
+        </div>
+
+      </section>
+
+      <section class="layout">
+
+        <div class="panel visualization">
+
+          <div class="section-heading">
+            <div>
+              <h2>DLA Growth Pattern</h2>
+              <p>Watch the aggregate grow from its central seed.</p>
+            </div>
+
+            <span id="status" class="status">Ready</span>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="dlaCanvas" width="600" height="600"></canvas>
+          </div>
+
+          <div class="legend">
+            <span class="dot seed"></span> Seed
+            <span class="dot particle"></span> Aggregated Particles
+          </div>
+
+        </div>
+
+        <div class="right-stack">
+          <aside class="panel metrics">
+            <h2>Live Metrics</h2>
+
+            <div class="metric">
+              <span>Particles in Cluster</span>
+              <strong id="clusterCount">1</strong>
+            </div>
+
+            <div class="metric">
+              <span>Attempted Walkers</span>
+              <strong id="walkerCount">0</strong>
+            </div>
+
+            <div class="metric">
+              <span>Fractal Dimension</span>
+              <strong id="dimension">—</strong>
+            </div>
+
+            <p class="note">
+              Dimension is estimated using box counting.
+              Small clusters may produce unstable estimates.
+            </p>
+
+            <button id="dimensionBtn" type="button" class="secondary full">
+              Recalculate Dimension
+            </button>
+          </aside>
+
+          <div class="panel box-graph-card" id="dimensionGraphCard">
+            <div class="graph-head">
+              <h2>Box-Counting Graph</h2>
+              <span class="graph-badge">log N(ε) vs log(1/ε)</span>
+            </div>
+            <p class="graph-sub">Slope estimates fractal dimension D.</p>
+            <div class="graph-wrap">
+              <canvas id="dimensionGraphCanvas" width="320" height="210"></canvas>
+            </div>
+            <div class="graph-foot">
+              <span>Points: <strong id="graphPointsCount">0</strong></span>
+              <span>Fit Slope: <strong id="graphSlopeVal">—</strong></span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="panel explanation">
+        <h2>How It Works</h2>
+
+        <div class="steps">
+          <article>
+            <span>01</span>
+            <h3>Release</h3>
+            <p>A particle starts near the growth region.</p>
+          </article>
+
+          <article>
+            <span>02</span>
+            <h3>Random Walk</h3>
+            <p>It moves one grid cell at a time.</p>
+          </article>
+
+          <article>
+            <span>03</span>
+            <h3>Stick</h3>
+            <p>It joins the aggregate when it reaches its boundary.</p>
+          </article>
+
+          <article>
+            <span>04</span>
+            <h3>Estimate</h3>
+            <p>Box counting estimates the fractal dimension.</p>
+          </article>
+        </div>
+
+        <div class="formula">
+          D ≈ slope of log N(ε) / log(1/ε)
+        </div>
+      </section>
+
+    </section>
+
+    <!-- POSTTEST -->
+    <section class="page-panel" id="posttest">
+      <h1>Posttest</h1>
+      <p class="subtitle">Evaluate understanding of DLA growth, branching patterns, box-counting analysis, and fractal dimension</p>
+
+      <div class="quiz panel" id="posttestContainer"></div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section class="page-panel" id="references">
+      <h1>References</h1>
+      <p class="subtitle">Academic papers, books, and online resources for Diffusion-Limited Aggregation &amp; Fractal Dimension</p>
+
+      <div class="panel page-body doc-block">
+        <ol>
+          <li>
+            Witten, T. A., &amp; Sander, L. M. (1981). Diffusion-Limited Aggregation, a Kinetic Critical Phenomenon.
+            <em>Physical Review Letters, 47</em>(19), 1400–1403.
+            <br>
+            <a href="https://doi.org/10.1103/PhysRevLett.47.1400" target="_blank" rel="noopener noreferrer">
+              https://doi.org/10.1103/PhysRevLett.47.1400
+            </a>
+          </li>
+          <li>
+            Witten, T. A., &amp; Sander, L. M. (1983). Diffusion-Limited Aggregation.
+            <em>Physical Review B, 27</em>(9), 5686–5697.
+            <br>
+            <a href="https://doi.org/10.1103/PhysRevB.27.5686" target="_blank" rel="noopener noreferrer">
+              https://doi.org/10.1103/PhysRevB.27.5686
+            </a>
+          </li>
+          <li>
+            Mandelbrot, B. B. (1982). <em>The Fractal Geometry of Nature</em>. W. H. Freeman and Company.
+            <br>
+            <a href="https://archive.org/details/fractalgeometryo00mand" target="_blank" rel="noopener noreferrer">
+              https://archive.org/details/fractalgeometryo00mand
+            </a>
+          </li>
+          <li>
+            Falconer, K. (2003). <em>Fractal Geometry: Mathematical Foundations and Applications</em> (2nd ed.). John Wiley &amp; Sons.
+            <br>
+            <a href="https://onlinelibrary.wiley.com/doi/book/10.1002/0470013850" target="_blank" rel="noopener noreferrer">
+              https://onlinelibrary.wiley.com/doi/book/10.1002/0470013850
+            </a>
+          </li>
+          <li>
+            Feder, J. (1988). <em>Fractals</em>. Plenum Press / Springer.
+            <br>
+            <a href="https://link.springer.com/book/10.1007/978-1-4899-2124-6" target="_blank" rel="noopener noreferrer">
+              https://link.springer.com/book/10.1007/978-1-4899-2124-6
+            </a>
+          </li>
+          <li>
+            Vicsek, T. (1992). <em>Fractal Growth Phenomena</em> (2nd ed.). World Scientific.
+            <br>
+            <a href="https://www.worldscientific.com/worldscibooks/10.1142/1407" target="_blank" rel="noopener noreferrer">
+              https://www.worldscientific.com/worldscibooks/10.1142/1407
+            </a>
+          </li>
+          <li>
+            Stauffer, D., &amp; Aharony, A. (1994). <em>Introduction to Percolation Theory</em> (2nd ed.). Taylor &amp; Francis.
+            <br>
+            <a href="https://www.taylorfrancis.com/books/mono/10.1201/9781315274386/introduction-percolation-theory-dietrich-stauffer-amnon-aharony" target="_blank" rel="noopener noreferrer">
+              https://www.taylorfrancis.com/books/mono/10.1201/9781315274386/introduction-percolation-theory-dietrich-stauffer-amnon-aharony
+            </a>
+          </li>
+          <li>
+            Paul Bourke — Diffusion-Limited Aggregation (DLA) &amp; Box-Counting Fractal Dimension Guide.
+            <br>
+            <a href="https://paulbourke.net/fractals/dla/" target="_blank" rel="noopener noreferrer">
+              https://paulbourke.net/fractals/dla/
+            </a>
+          </li>
+          <li>
+            Wikipedia — Diffusion-Limited Aggregation &amp; Minkowski–Bouligand (Box-Counting) Dimension.
+            <br>
+            <a href="https://en.wikipedia.org/wiki/Diffusion-limited_aggregation" target="_blank" rel="noopener noreferrer">
+              https://en.wikipedia.org/wiki/Diffusion-limited_aggregation
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTRIBUTORS -->
+    <section class="page-panel" id="contributors">
+      <h1>Contributors</h1>
+
+      <div class="panel page-body doc-block">
+        <h2>Subject Matter Experts</h2>
+        <table class="contrib-table">
+          <thead>
+            <tr>
+              <th>SNo.</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Institute</th>
+              <th>ID</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Mr. Dhananjay Umrao</td>
+              <td></td>
+              <td>IIT Kanpur</td>
+              <td>Senoir Project Manager Virtual Labs</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Developers</h2>
+        <table class="contrib-table">
+          <thead>
+            <tr>
+              <th>SNo.</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Institute</th>
+              <th>ID</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Adarsh Patel</td>
+              <td>adarshpatel197931@gmail.com</td>
+              <td>Rajkiya Engineering College, Banda</td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section class="page-panel" id="feedback">
+      <h1>Feedback</h1>
+
+      <div class="panel page-body">
+        <p>Share your experience with this virtual experiment.</p>
+
+        <textarea id="feedbackText"
+          placeholder="Write your feedback here...">
+        </textarea>
+
+        <button class="primary" type="button" id="feedbackSubmit">
+          Submit Feedback
+        </button>
+
+        <p id="feedbackResult" class="quiz-result"></p>
+      </div>
+    </section>
+
   </main>
-	
-        <script src="./js/main.js"></script>
+</div>
+
+<footer class="site-footer">
+  <div>
+    <h3>Contact Us</h3>
+    <p>Phone: 6388159493</p>
+    <p>Email: support@vlabs.ac.in</p>
+  </div>
+  <div>
+    <h3>Follow Us</h3>
+    <div class="social">
+      <a href="https://github.com/Adarsh1411" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">Git</a>
+      <a href="https://www.facebook.com/your-profile" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">f</a>
+      <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">in</a>
+    </div>
+  </div>
+  <div class="copyright">
+    © 2026 Adarsh Patel | Rajkiya Engineering College, Banda | AGPL 3.0 | Creative Commons (CC BY-NC-SA 4.0)
+  </div>
+</footer>
+
+<script src="main.js"></script>
+
 </body>
 </html>
