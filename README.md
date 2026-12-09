@@ -24,4 +24,4 @@ SrNo | Name | Faculty or Student | Department| Institute | Email id
 2 | . | . | . | . | .
 <hr>
 <BR>
-<a href="experiment/simulation/index.html"><h1>GO TO SITE </h1></a>
+<a href="experiment/simulation/index.html">GO TO SITE </a>
