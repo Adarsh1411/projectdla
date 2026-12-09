@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # THEORY
 
 ## 1. Introduction
