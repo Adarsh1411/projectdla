@@ -1,39 +1,119 @@
-{
-  "version": 2.0,
-  "questions": [
-    {
-      "question": "This is a Sample Question 1?",
-      "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
-      },
-      "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
-      },
-      "correctAnswer": "a",
-      "difficulty": "beginner"
-    },
-    {
-      "question": "This is a Sample Question 2?",
-      "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
-      },
-      "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
-      },
-      "correctAnswer": "c",
-      "difficulty": "beginner"
-    }
-  ]
-}
+[
+  {
+    "question_number": "Q1",
+    "question": "What is the full form of DLA?",
+    "options": [
+      "Dynamic Linear Aggregation",
+      "Diffusion-Limited Aggregation",
+      "Digital Lattice Analysis",
+      "Discrete Level Aggregation"
+    ],
+    "answer": "Diffusion-Limited Aggregation",
+    "explanation": "DLA stands for Diffusion-Limited Aggregation, a process in which randomly walking (diffusing) particles aggregate to form a cluster."
+  },
+  {
+    "question_number": "Q2",
+    "question": "What is the initial element used to start a DLA simulation?",
+    "options": [
+      "Grid boundary",
+      "Random cloud",
+      "Seed particle",
+      "Square region"
+    ],
+    "answer": "Seed particle",
+    "explanation": "A DLA simulation starts with a single stationary seed particle (typically placed at the center) onto which diffusing particles stick."
+  },
+  {
+    "question_number": "Q3",
+    "question": "How do particles move in the DLA model?",
+    "options": [
+      "In a fixed circular path",
+      "Through random walk",
+      "Along a straight line",
+      "In a periodic pattern"
+    ],
+    "answer": "Through random walk",
+    "explanation": "Free particles move step-by-step in random directions (a stochastic random walk) until they touch the cluster or exit the domain."
+  },
+  {
+    "question_number": "Q4",
+    "question": "What happens when a moving particle reaches the aggregation condition?",
+    "options": [
+      "It disappears",
+      "It changes direction permanently",
+      "It becomes attached to the cluster",
+      "It restarts from the boundary"
+    ],
+    "answer": "It becomes attached to the cluster",
+    "explanation": "When a random walker reaches a site adjacent to an existing cluster particle, it sticks irreversibly and becomes part of the aggregate."
+  },
+  {
+    "question_number": "Q5",
+    "question": "What type of structure is generally produced by DLA?",
+    "options": [
+      "Perfect square",
+      "Regular circle",
+      "Branching and irregular structure",
+      "Straight line"
+    ],
+    "answer": "Branching and irregular structure",
+    "explanation": "Outer branch tips intercept incoming walkers more often than interior regions (screening effect), producing an irregular, branching fractal structure."
+  },
+  {
+    "question_number": "Q6",
+    "question": "What does fractal dimension describe?",
+    "options": [
+      "Particle colour",
+      "Geometric complexity and space-filling characteristics",
+      "Simulation speed",
+      "Number of random directions"
+    ],
+    "answer": "Geometric complexity and space-filling characteristics",
+    "explanation": "Fractal dimension quantifies geometric complexity and indicates how densely a pattern fills space across different measurement scales."
+  },
+  {
+    "question_number": "Q7",
+    "question": "Which method is used in this experiment to estimate fractal dimension?",
+    "options": [
+      "Newton's method",
+      "Euler's method",
+      "Box-counting method",
+      "Bisection method"
+    ],
+    "answer": "Box-counting method",
+    "explanation": "The box-counting method covers the cluster with grids of varying box sizes s and estimates dimension from the log-log scaling slope."
+  },
+  {
+    "question_number": "Q8",
+    "question": "In the box-counting method, what is counted?",
+    "options": [
+      "Empty boxes only",
+      "Boxes containing at least part of the aggregate",
+      "Total grid lines",
+      "Random walking steps only"
+    ],
+    "answer": "Boxes containing at least part of the aggregate",
+    "explanation": "N(s) counts only those grid boxes of side length s that contain at least one occupied particle of the aggregate."
+  },
+  {
+    "question_number": "Q9",
+    "question": "Why is the DLA growth pattern unpredictable?",
+    "options": [
+      "It contains no particles",
+      "Particle movement is random",
+      "The seed changes colour",
+      "The grid is always moving"
+    ],
+    "answer": "Particle movement is random",
+    "explanation": "Because particle trajectories follow stochastic random walks, each simulation run generates a unique branching configuration."
+  },
+  {
+    "question_number": "Q10",
+    "question": "Which is an application of DLA or fractal analysis?",
+    "options": [
+      "Studying branching growth patterns",
+      "Measuring temperature only",
+      "Calculating voltage only",
+      "Converting units"
+    ],
+    "answer": "Studying branching
