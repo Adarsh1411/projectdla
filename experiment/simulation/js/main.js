@@ -452,9 +452,142 @@
     var clusterCountEl = document.getElementById("clusterCount");
     var walkerCountEl = document.getElementById("walkerCount");
     var dimensionEl = document.getElementById("dimension");
+    var particleStep = document.getElementById("particleStep"), walkStep = document.getElementById("walkStep");
+    var particleInputBox = document.getElementById("particleInputBox"), walkInputBox = document.getElementById("walkInputBox");
+    var setParticleBtn = document.getElementById("setParticleBtn"), confirmParticlesBtn = document.getElementById("confirmParticlesBtn");
+    var showWalkBtn = document.getElementById("showWalkBtn"), setWalkBtn = document.getElementById("setWalkBtn");
+    var setupStepLabel = document.getElementById("setupStepLabel"), setupProgressBar = document.getElementById("setupProgressBar");
+    var nextInstruction = document.getElementById("nextInstruction");
+    var setupReady = false;
+    if (particleInputBox) particleInputBox.hidden = true;
+    if (walkStep) walkStep.hidden = true;
+    if (walkInputBox) walkInputBox.hidden = true;
+    if (startBtn) startBtn.hidden = true;
+    if (nextInstruction) nextInstruction.hidden = true;
+
+    // Step 1: button click reveals the particle-count input.
+    if (setParticleBtn) setParticleBtn.addEventListener("click", function () {
+      if (particleInputBox) particleInputBox.hidden = false;
+      if (setParticleBtn) setParticleBtn.hidden = true;
+      if (setupStepLabel) setupStepLabel.textContent = "STEP 1 OF 3 · ENTER PARTICLES";
+      if (statusEl) statusEl.textContent = "Enter particle count";
+    });
+
+    // Confirm particle count, then show the Walk Limit button below it.
+    if (confirmParticlesBtn) confirmParticlesBtn.addEventListener("click", function () {
+      var v = Number(particleInput && particleInput.value);
+      if (!Number.isFinite(v) || v < 10 || v > 5000) { alert("Enter particles between 10 and 5000."); return; }
+      target = Math.floor(v);
+      if (confirmParticlesBtn) confirmParticlesBtn.hidden = true;
+      var particleInstruction = document.getElementById("particleInstruction");
+      if (particleInstruction) particleInstruction.innerHTML = "Completed: " + target + " particles selected. Continue with <strong>Set Walk Limit</strong>.";
+      if (walkStep) walkStep.hidden = false;
+      if (setupStepLabel) setupStepLabel.textContent = "STEP 2 OF 3 · WALK LIMIT";
+      if (setupProgressBar) setupProgressBar.style.width = "66%";
+      if (statusEl) statusEl.textContent = "Particle count saved";
+    });
+
+    // Step 2: button click reveals the Walk Limit input.
+    if (showWalkBtn) showWalkBtn.addEventListener("click", function () {
+      if (walkInputBox) walkInputBox.hidden = false;
+      if (showWalkBtn) showWalkBtn.hidden = true;
+      if (statusEl) statusEl.textContent = "Enter walk limit";
+    });
+
+    // Confirm Walk Limit and show the next instruction / Start button.
+    if (setWalkBtn) setWalkBtn.addEventListener("click", function () {
+      var v = Number(walkInput && walkInput.value);
+      if (!Number.isFinite(v) || v < 100 || v > 3000) { alert("Enter walk limit between 100 and 3000."); return; }
+      setupReady = true;
+      if (setWalkBtn) setWalkBtn.hidden = true;
+      var walkInstruction = document.getElementById("walkInstruction");
+      if (walkInstruction) walkInstruction.innerHTML = "Completed: Walk limit set to " + v + " steps. Now start the simulation below.";
+      if (nextInstruction) nextInstruction.hidden = false;
+      if (startBtn) startBtn.hidden = false;
+      if (setupStepLabel) setupStepLabel.textContent = "STEP 3 OF 3 · READY TO START";
+      if (setupProgressBar) setupProgressBar.style.width = "100%";
+      if (statusEl) statusEl.textContent = "Setup complete";
+    });
     var SIZE = 150, CENTER = Math.floor(SIZE / 2);
     var grid, aggregate, running = false, timer = null, attempted = 0, target = 1000, maxRadius = 1;
     var viewSize = 600;
+
+    // Three.js 3D renderer + optional WebXR immersive session
+    var threeScene = null, threeCamera = null, threeRenderer = null, threeGroup = null, threeParticles = null;
+    var dragState = null, cameraDistance = 155;
+    function init3D() {
+      var c3 = document.getElementById("dla3DCanvas");
+      if (!c3 || !window.THREE || threeRenderer) return;
+      threeScene = new THREE.Scene();
+      threeScene.background = new THREE.Color(0x061827);
+      threeCamera = new THREE.PerspectiveCamera(43, 1, 0.1, 1000);
+      threeCamera.position.set(0, 24, cameraDistance);
+      threeCamera.lookAt(0, 0, 0);
+      threeRenderer = new THREE.WebGLRenderer({ canvas: c3, antialias: true, alpha: false });
+      threeRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      threeRenderer.setSize(c3.clientWidth || 600, c3.clientHeight || 430, false);
+      threeRenderer.xr.enabled = true;
+      threeScene.add(new THREE.AmbientLight(0x6b9bb4, 0.72));
+      var light = new THREE.PointLight(0x2c7898, 1.45, 420); light.position.set(28, 55, 72); threeScene.add(light);
+      var rimLight = new THREE.PointLight(0x16435d, 0.8, 300); rimLight.position.set(-65, -15, -45); threeScene.add(rimLight);
+      threeGroup = new THREE.Group(); threeScene.add(threeGroup);
+      var gridHelper = new THREE.GridHelper(190, 38, 0x15364a, 0x0b2535); gridHelper.position.y = -34; threeScene.add(gridHelper);
+      var sphere = new THREE.SphereGeometry(0.62, 7, 7);
+      var mat = new THREE.MeshStandardMaterial({ color: 0x24485b, roughness: 0.86, metalness: 0.02, emissive: 0x071b27, emissiveIntensity: 0.42 });
+      threeParticles = new THREE.InstancedMesh(sphere, mat, 5001); threeParticles.instanceMatrix.setUsage(THREE.DynamicDrawUsage); threeGroup.add(threeParticles);
+      var dummy = new THREE.Object3D();
+      function update3D() {
+        if (!aggregate || !threeParticles) return;
+        var mode = document.getElementById("viewMode");
+        var selectedMode = mode ? mode.value : "solid";
+        var looks = {
+          solid: { bg: 0x061827, particle: 0x24485b, emissive: 0x071b27, intensity: 0.42, wire: false, roughness: 0.86, metalness: 0.02 },
+          glow:  { bg: 0x020b20, particle: 0x35d9ff, emissive: 0x087ca8, intensity: 1.35, wire: false, roughness: 0.28, metalness: 0.32 },
+          ice:   { bg: 0x071b2d, particle: 0xa8edff, emissive: 0x347cba, intensity: 0.95, wire: false, roughness: 0.18, metalness: 0.62 },
+          ember: { bg: 0x1b0d16, particle: 0xff9b52, emissive: 0xc13c16, intensity: 1.1, wire: false, roughness: 0.38, metalness: 0.18 },
+          wire:  { bg: 0x041321, particle: 0x6cebd7, emissive: 0x1c897d, intensity: 0.9, wire: true, roughness: 0.5, metalness: 0.25 }
+        };
+        var look = looks[selectedMode] || looks.solid;
+        threeScene.background.setHex(look.bg);
+        threeParticles.material.color.setHex(look.particle);
+        threeParticles.material.emissive.setHex(look.emissive);
+        threeParticles.material.emissiveIntensity = look.intensity;
+        threeParticles.material.wireframe = look.wire;
+        threeParticles.material.roughness = look.roughness;
+        threeParticles.material.metalness = look.metalness;
+        var n = Math.min(aggregate.length, 5001);
+        for (var i = 0; i < n; i++) {
+          var pt = aggregate[i];
+          var z = i === 0 ? 0 : Math.sin(pt.x * 0.19 + pt.y * 0.11) * 4 + Math.cos(pt.y * 0.17) * 2.5;
+          dummy.position.set((pt.x - CENTER) * 1.05, -(pt.y - CENTER) * 1.05, z);
+          var scale = i === 0 ? 1.7 : 0.92; dummy.scale.setScalar(scale); dummy.updateMatrix(); threeParticles.setMatrixAt(i, dummy.matrix);
+        }
+        threeParticles.count = n; threeParticles.instanceMatrix.needsUpdate = true;
+      }
+      window.updateDLA3D = update3D;
+      c3.addEventListener("pointerdown", function(e){ dragState = {x:e.clientX,y:e.clientY,rx:threeGroup.rotation.x,ry:threeGroup.rotation.y}; c3.setPointerCapture(e.pointerId); });
+      c3.addEventListener("pointermove", function(e){ if(!dragState) return; threeGroup.rotation.y = dragState.ry + (e.clientX-dragState.x)*0.008; threeGroup.rotation.x = dragState.rx + (e.clientY-dragState.y)*0.008; });
+      c3.addEventListener("pointerup", function(){ dragState=null; }); c3.addEventListener("pointercancel", function(){dragState=null;});
+      c3.addEventListener("wheel", function(e){ e.preventDefault(); cameraDistance = Math.max(65, Math.min(330, cameraDistance + e.deltaY*0.08)); threeCamera.position.z = cameraDistance; }, {passive:false});
+      var modeSelect = document.getElementById("viewMode"); if(modeSelect) modeSelect.addEventListener("change", update3D);
+      var speed = document.getElementById("growthSpeed"); if(speed) speed.addEventListener("input", function(){});
+      var resetCam = document.getElementById("resetCameraBtn"); if(resetCam) resetCam.addEventListener("click", function(){ threeGroup.rotation.set(0,0,0); cameraDistance=155; threeCamera.position.set(0,24,cameraDistance); threeCamera.lookAt(0,0,0); });
+      var vrBtn = document.getElementById("enterVRBtn");
+      if(vrBtn) vrBtn.addEventListener("click", async function(){
+        var msg=document.getElementById("vrMessage");
+        if(!navigator.xr){ if(msg) msg.textContent="WebXR is not available. Use a WebXR-compatible browser and HTTPS with a VR headset."; return; }
+        try { var supported=await navigator.xr.isSessionSupported("immersive-vr"); if(!supported){ if(msg) msg.textContent="No immersive VR headset/session detected. 3D desktop mode is ready."; return; }
+          var session=await navigator.xr.requestSession("immersive-vr", {optionalFeatures:["local-floor","bounded-floor"]});
+          await threeRenderer.xr.setSession(session); if(msg) msg.textContent="VR session active · Use headset controls to look around.";
+          session.addEventListener("end", function(){ if(msg) msg.textContent="VR session ended · Drag to rotate and scroll to zoom."; });
+        } catch(err){ if(msg) msg.textContent="Could not start VR: " + err.message; }
+      });
+      function resize3D(){ var w=c3.clientWidth||600,h=c3.clientHeight||430; threeCamera.aspect=w/h; threeCamera.updateProjectionMatrix(); threeRenderer.setSize(w,h,false); }
+      window.addEventListener("resize", resize3D);
+      threeRenderer.setAnimationLoop(function(){ threeGroup.rotation.z += 0.0007; threeRenderer.render(threeScene,threeCamera); });
+      resize3D(); update3D();
+    }
+    function refresh3D(){ if(!threeRenderer) init3D(); if(window.updateDLA3D) window.updateDLA3D(); }
 
     function index(x, y) { return y * SIZE + x; }
     function inBounds(x, y) { return x >= 1 && y >= 1 && x < SIZE - 1 && y < SIZE - 1; }
@@ -475,6 +608,7 @@
           : "hsl(" + (195 - Math.min(35, r * 0.18)) + " 95% " + (60 + Math.min(15, r * 0.1)) + "%)";
         ctx.fillRect(p.x * cell, p.y * cell, Math.max(1, cell), Math.max(1, cell));
       }
+      refresh3D();
     }
 
     function resizeCanvas() {
@@ -510,6 +644,23 @@
       lastGraphData = null;
       drawDimensionGraph(null);
       if (statusEl) statusEl.textContent = "Ready";
+      setupReady = false; if(particleStep) particleStep.hidden=false; if(walkStep) walkStep.hidden=true;
+      setupReady = false;
+      if (particleInputBox) particleInputBox.hidden = true;
+      if (setParticleBtn) setParticleBtn.hidden = false;
+      if (confirmParticlesBtn) confirmParticlesBtn.hidden = false;
+      var particleInstruction = document.getElementById("particleInstruction");
+      if (particleInstruction) particleInstruction.innerHTML = "Instruction: Enter the particle count and click <strong>Confirm Particles</strong>. Then set the walk limit.";
+      if (walkStep) walkStep.hidden = true;
+      if (walkInputBox) walkInputBox.hidden = true;
+      if (showWalkBtn) showWalkBtn.hidden = false;
+      if (setWalkBtn) setWalkBtn.hidden = false;
+      var walkInstruction = document.getElementById("walkInstruction");
+      if (walkInstruction) walkInstruction.innerHTML = "Instruction: Set the maximum steps for each particle's random walk, then confirm.";
+      if (nextInstruction) nextInstruction.hidden = true;
+      if (startBtn) startBtn.hidden = true;
+      if (setupStepLabel) setupStepLabel.textContent = "STEP 1 OF 3";
+      if (setupProgressBar) setupProgressBar.style.width = "0%";
       draw();
     }
 
@@ -725,10 +876,13 @@
         return;
       }
       if (statusEl) statusEl.textContent = added ? "Growing…" : "Walking…";
-      timer = setTimeout(tick, 10);
+      var speedControl = document.getElementById("growthSpeed");
+      var delay = speedControl ? Math.max(1, 101 - Number(speedControl.value)) : 10;
+      timer = setTimeout(tick, delay);
     }
 
     function start() {
+      if (!setupReady) { if(statusEl) statusEl.textContent="Complete both setup steps first"; return; }
       if (running) return;
       if (attempted >= target) reset();
       var pVal = particleInput ? Number(particleInput.value) : 1000;
