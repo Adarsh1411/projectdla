@@ -432,26 +432,36 @@
         Visualize random particle movement and fractal formation.
       </p>
 
-      <section class="panel controls">
-
-        <div class="field">
-          <label for="particleCount">Particles to Add</label>
-          <input type="number" id="particleCount"
-                 min="100" max="5000" step="100" value="1000">
+      <section class="panel controls setup-wizard">
+        <div class="setup-progress"><span id="setupStepLabel">STEP 1 OF 3</span><div class="setup-track"><i id="setupProgressBar"></i></div></div>
+        <div class="setup-steps">
+          <div class="setup-field" id="particleStep">
+            <button id="setParticleBtn" type="button">1. Add Particles →</button>
+            <div class="step-input" id="particleInputBox" hidden>
+              <label for="particleCount">Enter number of particles</label>
+              <input type="number" id="particleCount" min="10" max="5000" step="10" value="500">
+              <small>Choose how many particles should be released into the simulation.</small>
+              <button id="confirmParticlesBtn" type="button">Confirm Particles →</button>
+              <p class="step-instruction" id="particleInstruction">Instruction: Enter the particle count and click <strong>Confirm Particles</strong>. Then set the walk limit.</p>
+            </div>
+          </div>
+          <div class="setup-field" id="walkStep" hidden>
+            <button id="showWalkBtn" type="button">2. Set Walk Limit →</button>
+            <div class="step-input" id="walkInputBox" hidden>
+              <label for="walkLimit">Enter Walk Limit</label>
+              <input type="number" id="walkLimit" min="100" max="3000" step="100" value="900">
+              <small>Maximum random-walk steps allowed for each particle.</small>
+              <button id="setWalkBtn" type="button">Confirm Walk Limit →</button>
+              <p class="step-instruction" id="walkInstruction">Instruction: Set the maximum steps for each particle's random walk, then confirm.</p>
+            </div>
+          </div>
         </div>
-
-        <div class="field">
-          <label for="walkLimit">Walk Limit</label>
-          <input type="number" id="walkLimit"
-                 min="100" max="3000" step="100" value="900">
-        </div>
-
-        <div class="actionbtn">
-          <button id="startBtn" type="button">Start Simulation</button>
+        <p class="next-instruction" id="nextInstruction" hidden>Next instruction: Click <strong>Start Simulation</strong> to begin particle movement and DLA cluster growth.</p>
+        <div class="actionbtn setup-actions">
+          <button id="startBtn" type="button" hidden>3. Start Simulation ▶</button>
           <button id="pauseBtn" type="button" class="secondary">Pause</button>
           <button id="resetBtn" type="button" class="outline">Reset</button>
         </div>
-
       </section>
 
       <section class="layout">
@@ -474,6 +484,17 @@
           <div class="legend">
             <span class="dot seed"></span> Seed
             <span class="dot particle"></span> Aggregated Particles
+          </div>
+
+          <div class="panel immersive-panel">
+            <div class="section-heading"><div><h2>3D DLA Virtual Reality View</h2><p>Rotate, zoom and explore the growing aggregate in three dimensions.</p></div><span class="status">3D MODE</span></div>
+            <div class="vr-toolbar">
+              <label>View Mode<select id="viewMode"><option value="solid">1. Reference Night</option><option value="glow">2. Neon Glow</option><option value="ice">3. Ice Crystal</option><option value="ember">4. Cosmic Ember</option><option value="wire">5. Wireframe Structure</option></select></label>
+              <label>Growth Speed<input type="range" id="growthSpeed" min="1" max="100" value="10"></label>
+              <button type="button" id="resetCameraBtn" class="secondary">Reset Camera</button>
+              <button type="button" id="enterVRBtn">Enter VR</button>
+            </div>
+            <div class="canvas-3d-wrap"><canvas id="dla3DCanvas"></canvas><div class="live-view-label"><span class="live-dot"></span> 3D LIVE VIEW</div><div class="live-view-hint">DRAG TO ROTATE · SCROLL TO ZOOM</div><div id="vrMessage" class="vr-message">Drag to rotate · Scroll to zoom</div></div>
           </div>
 
         </div>
@@ -737,6 +758,7 @@
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="js/main.js"></script>
 
 </body>
