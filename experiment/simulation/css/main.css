@@ -1009,3 +1009,44 @@ textarea {
     padding: 16px;
   }
 }
+
+
+/* Step-by-step simulation setup */
+.setup-wizard{display:block;padding:18px 20px}.setup-progress{display:flex;align-items:center;gap:14px;margin-bottom:16px;color:#328fbd;font-size:12px;font-weight:700;letter-spacing:.08em}.setup-track{height:6px;background:#e7eef3;border-radius:10px;flex:1;overflow:hidden}.setup-track i{display:block;width:50%;height:100%;background:#2e96c5;border-radius:10px;transition:width .25s}.setup-field{max-width:420px}.setup-field small{color:#71808b;font-size:12px}.setup-field button,.vr-toolbar button{margin-top:10px;border:0;border-radius:6px;padding:10px 16px;background:#2e96c5;color:#fff;font-weight:600;cursor:pointer}.setup-actions{margin-top:15px}.setup-field[hidden],#startBtn[hidden]{display:none!important}
+.immersive-panel{margin-top:18px;padding:18px;border:1px solid #dce5ed;border-radius:10px;background:#fff}.vr-toolbar{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:16px 0}.vr-toolbar label{display:flex;flex-direction:column;gap:6px;min-width:150px;color:#687987;font-size:13px;flex:1}.vr-toolbar select,.vr-toolbar input{width:100%;padding:8px;border:1px solid #cbd6df;border-radius:5px}.vr-toolbar button{margin:0;min-height:38px}.canvas-3d-wrap{height:430px;position:relative;overflow:hidden;border-radius:9px;background:radial-gradient(ellipse at center,#123a55,#020914 75%)}#dla3DCanvas{display:block;width:100%;height:100%;touch-action:none}.vr-message{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#b9d7e8;font-size:12px;pointer-events:none}@media(max-width:650px){.canvas-3d-wrap{height:320px}.vr-toolbar{align-items:stretch;flex-direction:column}.vr-toolbar label{width:100%}}
+
+/* Sequential simulation setup: reveal each input only after its button is clicked */
+.setup-field{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:14px 0}
+.step-input{width:100%;max-width:460px;padding:16px;border:1px solid #d7e2eb;border-radius:10px;background:#f7fbfe;display:flex;flex-direction:column;gap:9px}
+.step-input[hidden],.setup-field[hidden],[hidden]{display:none!important}
+.step-input label{font-weight:600;color:#263b4b}
+.step-input input{width:100%;max-width:260px;padding:10px 12px;border:1px solid #b9c9d6;border-radius:7px;font:inherit}
+.step-input small{color:#647789;line-height:1.5}
+.next-instruction{margin:14px 0;padding:12px 15px;border-left:4px solid #1593bd;background:#eef8fc;border-radius:5px;color:#23475b}
+.setup-progress{margin-bottom:18px}
+
+/* Compact side-by-side step cards with instructions beneath each input */
+.setup-wizard{padding:16px 18px}
+.setup-steps{display:grid;grid-template-columns:repeat(2,minmax(230px,300px));gap:14px;align-items:start}
+.setup-field{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:0;max-width:none;min-width:0}
+.setup-field>button{width:100%;min-height:42px}
+.step-input{width:100%;max-width:none;padding:13px;gap:8px;box-sizing:border-box}
+.step-input label{font-size:14px}
+.step-input input{max-width:none;width:100%;box-sizing:border-box;padding:8px 10px;font-size:14px}
+.step-input small{font-size:11px}
+.step-input button{width:100%;margin-top:4px;padding:9px 12px;font-size:13px}
+.step-instruction{margin:4px 0 0;padding:9px 10px;border-left:3px solid #2e96c5;border-radius:4px;background:#edf7fb;color:#36566a;font-size:12px;line-height:1.5}
+.next-instruction{margin:14px 0 0;padding:11px 14px;font-size:14px}
+.setup-actions{margin-top:13px}
+.canvas-3d-wrap{height:430px;background:radial-gradient(ellipse at 50% 48%,#0b2b40 0%,#061b2b 48%,#03101c 100%)}
+@media(max-width:650px){.setup-steps{grid-template-columns:1fr}.setup-field{width:100%}.canvas-3d-wrap{height:320px}}
+
+/* Reference-matched immersive DLA viewport */
+.canvas-3d-wrap{height:584px!important;position:relative;overflow:hidden;border-radius:8px;background:radial-gradient(ellipse at 50% 46%,#0b2638 0%,#071d2c 43%,#041522 76%,#03111d 100%);box-shadow:inset 0 0 90px rgba(0,0,0,.28)}
+#dla3DCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.live-view-label,.live-view-hint{position:absolute;z-index:2;top:15px;font:700 11px/1.2 Arial,sans-serif;letter-spacing:1.4px;color:#74e6d0;text-shadow:0 0 12px rgba(80,230,205,.3);pointer-events:none}
+.live-view-label{left:18px;display:flex;align-items:center;gap:9px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#57f0c7;box-shadow:0 0 10px #57f0c7}
+.live-view-hint{right:18px;color:#a9c8d7;font-weight:500;letter-spacing:1.1px}
+.vr-message{display:none}
+@media(max-width:650px){.canvas-3d-wrap{height:390px!important}.live-view-label,.live-view-hint{font-size:9px;letter-spacing:.8px}.live-view-hint{right:10px}.live-view-label{left:10px}}
